@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Expenses</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Monthly Expenses</h1>
+      <div id="status" class="status"></div>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="secondary" id="btn-new">New</button>
+      <button type="button" class="secondary" id="btn-open">Open JSON…</button>
+      <input type="file" id="open-input" accept=".json,application/json" class="hidden">
+      <button type="button" class="secondary" id="btn-save-as">Save as…</button>
+      <button type="button" id="btn-save">Save</button>
+    </div>
+  </header>
+
+  <section class="summary">
+    <div class="stat">
+      <div class="label">Total per month</div>
+      <div class="value" id="sum-monthly">€0.00</div>
+    </div>
+    <div class="stat">
+      <div class="label">Total per year</div>
+      <div class="value" id="sum-yearly">€0.00</div>
+    </div>
+    <div class="stat">
+      <div class="label">Expenses</div>
+      <div class="value" id="sum-count">0</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Breakdown by category (per month)</h2>
+    <div id="breakdown"></div>
+  </section>
+
+  <form id="expense-form" class="card" autocomplete="off">
+    <h2 id="form-title">Add expense</h2>
+    <div class="form-grid">
+      <label>Name
+        <input id="f-name" type="text" required maxlength="80" placeholder="e.g. Netflix">
+      </label>
+      <label>Amount (€)
+        <input id="f-amount" type="number" min="0" step="0.01" required placeholder="0.00">
+      </label>
+      <div class="field">
+        <span class="field-label">Repeats every</span>
+        <div class="freq-group">
+          <input id="f-every" type="number" min="0" step="any" value="1" required aria-label="Repeat number">
+          <select id="f-unit" aria-label="Repeat unit"></select>
+        </div>
+      </div>
+      <label>Category
+        <select id="f-category"></select>
+      </label>
+    </div>
+    <div class="row-inline mt">
+      <button type="submit" id="submit-btn">Add expense</button>
+      <button type="button" class="secondary hidden" id="cancel-btn">Cancel</button>
+    </div>
+  </form>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Expenses</h2>
+      <label class="inline-label">Show
+        <select id="filter-category"></select>
+      </label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th class="num">Amount</th>
+            <th>Frequency</th>
+            <th class="num">Per month</th>
+            <th class="num">Per year</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="expense-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Categories</h2>
+    <ul id="category-list" class="chips"></ul>
+    <form id="category-form" class="row-inline">
+      <input id="new-category" type="text" maxlength="40" placeholder="New category, e.g. Insurance" required>
+      <button type="submit" class="secondary">Add category</button>
+    </form>
+    <p class="muted small">Removing a category moves its expenses to “Uncategorized”.</p>
+  </section>
+
+  <p class="muted small center">
+    The list starts empty. <strong>Save as…</strong> writes it to a new JSON file;
+    <strong>Save</strong> overwrites the file you opened or saved last.
+    Chrome and Edge keep track of that file; other browsers download a copy instead.
+  </p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

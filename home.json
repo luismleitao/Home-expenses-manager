@@ -1,0 +1,206 @@
+{
+  "app": "monthly-expenses",
+  "version": 2,
+  "categories": [
+    "Car",
+    "Entertainment",
+    "Groceries",
+    "Utilities",
+    "House",
+    "Others"
+  ],
+  "expenses": [
+    {
+      "id": "mx6n6itvhevfxu",
+      "name": "Netflix",
+      "amount": 8,
+      "every": 1,
+      "unit": "month",
+      "category": "Entertainment"
+    },
+    {
+      "id": "mx6n86h1784xff",
+      "name": "House Mortgage",
+      "amount": 0,
+      "every": 1,
+      "unit": "month",
+      "category": "House"
+    },
+    {
+      "id": "mx6n9twgn6ncr7",
+      "name": "House Insurance",
+      "amount": 300,
+      "every": 1,
+      "unit": "year",
+      "category": "House"
+    },
+    {
+      "id": "mx6nab4bc57078",
+      "name": "House Life Insurance",
+      "amount": 0,
+      "every": 1,
+      "unit": "month",
+      "category": "House"
+    },
+    {
+      "id": "mx6nb1aq2s7h7w",
+      "name": "State Contribution",
+      "amount": 50,
+      "every": 1,
+      "unit": "year",
+      "category": "House"
+    },
+    {
+      "id": "mx6nc64v1d3qe6",
+      "name": "Car Payment",
+      "amount": 0,
+      "every": 1,
+      "unit": "month",
+      "category": "Car"
+    },
+    {
+      "id": "mx6ncki06y5wv4",
+      "name": "Car Insurance",
+      "amount": 400,
+      "every": 1,
+      "unit": "year",
+      "category": "Car"
+    },
+    {
+      "id": "mx6nfnw62iemic",
+      "name": "XBox Live",
+      "amount": 12,
+      "every": 1,
+      "unit": "month",
+      "category": "Entertainment"
+    },
+    {
+      "id": "mx6nvfwdvsoks1",
+      "name": "Car Service",
+      "amount": 200,
+      "every": 1,
+      "unit": "year",
+      "category": "Car"
+    },
+    {
+      "id": "mx6nx0z21rvasd",
+      "name": "Car NCT",
+      "amount": 0,
+      "every": 1,
+      "unit": "year",
+      "category": "Car"
+    },
+    {
+      "id": "mx6nxduzcepmir",
+      "name": "Car Tax Road",
+      "amount": 140,
+      "every": 1,
+      "unit": "year",
+      "category": "Car"
+    },
+    {
+      "id": "mx6nys1eppr38c",
+      "name": "Car Tires",
+      "amount": 200,
+      "every": 4,
+      "unit": "year",
+      "category": "Car"
+    },
+    {
+      "id": "mx6o035jmfeel7",
+      "name": "Car Consumption",
+      "amount": 30,
+      "every": 1,
+      "unit": "month",
+      "category": "Car"
+    },
+    {
+      "id": "mx6o1szsq8m5u1",
+      "name": "Boiler Maintenance",
+      "amount": 70,
+      "every": 1,
+      "unit": "year",
+      "category": "House"
+    },
+    {
+      "id": "mx6o2jdg6c3sr9",
+      "name": "Recycling",
+      "amount": 75,
+      "every": 3,
+      "unit": "month",
+      "category": "Utilities"
+    },
+    {
+      "id": "mx6o3n7rrjtyaf",
+      "name": "Energy",
+      "amount": 333,
+      "every": 2,
+      "unit": "month",
+      "category": "Utilities"
+    },
+    {
+      "id": "mx6o3wnwexrge3",
+      "name": "Gas",
+      "amount": 250,
+      "every": 2,
+      "unit": "month",
+      "category": "Utilities"
+    },
+    {
+      "id": "mx6o475a58nd84",
+      "name": "Water",
+      "amount": 0,
+      "every": 1,
+      "unit": "month",
+      "category": "Utilities"
+    },
+    {
+      "id": "mx99u40smjq372",
+      "name": "Car Timing Belt",
+      "amount": 0,
+      "every": 6,
+      "unit": "year",
+      "category": "Car"
+    },
+    {
+      "id": "mx99vx00riki71",
+      "name": "TV License",
+      "amount": 160,
+      "every": 1,
+      "unit": "year",
+      "category": "Entertainment"
+    },
+    {
+      "id": "mx99whu4r7p294",
+      "name": "Google Storage",
+      "amount": 100,
+      "every": 1,
+      "unit": "year",
+      "category": "Entertainment"
+    },
+    {
+      "id": "mx99xk5w7urfjc",
+      "name": "Generic Groceries",
+      "amount": 500,
+      "every": 1,
+      "unit": "month",
+      "category": "Groceries"
+    },
+    {
+      "id": "mxd6fi3rz8t3nb",
+      "name": "Rental Car Insurance",
+      "amount": 50,
+      "every": 1,
+      "unit": "year",
+      "category": "Others"
+    },
+    {
+      "id": "mxd6g4l6cki29k",
+      "name": "Visa Card",
+      "amount": 50,
+      "every": 1,
+      "unit": "year",
+      "category": "Others"
+    }
+  ]
+}
