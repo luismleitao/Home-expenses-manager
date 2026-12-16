@@ -35,6 +35,7 @@
   let fileHandle = null; // handle to that file, so Save can overwrite it (Chromium/Edge only)
   let unsaved = false;   // changes since the last open/save
   let editingId = null;
+  let renamingCategory = null; // category currently being renamed in the list
 
   // ---- Helpers ------------------------------------------------------------
 
@@ -353,6 +354,40 @@
     commit();
   }
 
+  function startRenameCategory(name) {
+    renamingCategory = name;
+    render();
+    const input = $('category-list').querySelector('.chip-input');
+    if (input) {
+      input.focus();
+      input.select();
+    }
+  }
+
+  function cancelRenameCategory() {
+    renamingCategory = null;
+    render();
+  }
+
+  function finishRenameCategory(oldName, rawName) {
+    const newName = rawName.trim().replace(/\s+/g, ' ');
+    if (!newName) return alert('Please enter a name.');
+
+    // Allow changing only the capitalisation of the same name.
+    if (data.categories.some((c) => c !== oldName && sameName(c, newName))) {
+      return alert(`"${newName}" already exists.`);
+    }
+
+    renamingCategory = null;
+    if (newName === oldName) return render();
+
+    data.categories = data.categories.map((c) => (c === oldName ? newName : c));
+    for (const e of data.expenses) {
+      if (e.category === oldName) e.category = newName;
+    }
+    commit();
+  }
+
   // ---- Rendering ----------------------------------------------------------
 
   function render() {
@@ -460,20 +495,71 @@
 
   function renderCategoryManager() {
     $('category-list').replaceChildren(...data.categories.map((c) => {
+      if (c === renamingCategory) return renderRenameChip(c);
+
       const count = data.expenses.filter((e) => e.category === c).length;
-      return h('li', { class: 'chip' },
+      const items = [
         h('span', { text: c }),
         h('small', { class: 'muted', text: String(count) }),
-        h('button', {
+      ];
+      if (c !== UNCATEGORIZED) {
+        items.push(h('button', {
           type: 'button',
           class: 'chip-x',
-          title: `Remove ${c}`,
-          'aria-label': `Remove ${c}`,
-          text: '×',
-          onclick: () => removeCategory(c),
-        })
-      );
+          title: `Rename ${c}`,
+          'aria-label': `Rename ${c}`,
+          text: '✎',
+          onclick: () => startRenameCategory(c),
+        }));
+      }
+      items.push(h('button', {
+        type: 'button',
+        class: 'chip-x',
+        title: `Remove ${c}`,
+        'aria-label': `Remove ${c}`,
+        text: '×',
+        onclick: () => removeCategory(c),
+      }));
+      return h('li', { class: 'chip' }, ...items);
     }));
+  }
+
+  // Chip shown while a category is being renamed.
+  function renderRenameChip(oldName) {
+    const input = h('input', {
+      type: 'text',
+      class: 'chip-input',
+      maxlength: '40',
+      value: oldName,
+      'aria-label': `New name for ${oldName}`,
+      onkeydown: (ev) => {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          finishRenameCategory(oldName, input.value);
+        } else if (ev.key === 'Escape') {
+          cancelRenameCategory();
+        }
+      },
+    });
+    return h('li', { class: 'chip' },
+      input,
+      h('button', {
+        type: 'button',
+        class: 'chip-x ok',
+        title: 'Save name',
+        'aria-label': 'Save name',
+        text: '✓',
+        onclick: () => finishRenameCategory(oldName, input.value),
+      }),
+      h('button', {
+        type: 'button',
+        class: 'chip-x',
+        title: 'Cancel',
+        'aria-label': 'Cancel rename',
+        text: '×',
+        onclick: cancelRenameCategory,
+      })
+    );
   }
 
   // ---- Init ---------------------------------------------------------------

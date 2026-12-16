@@ -201,6 +201,38 @@
       "every": 1,
       "unit": "year",
       "category": "Others"
+    },
+    {
+      "id": "mxjmglbj4gwhuc",
+      "name": "Internet",
+      "amount": 50,
+      "every": 1,
+      "unit": "month",
+      "category": "Utilities"
+    },
+    {
+      "id": "mxjmib3b3vkl19",
+      "name": "Phone 1",
+      "amount": 15,
+      "every": 1,
+      "unit": "month",
+      "category": "Utilities"
+    },
+    {
+      "id": "mxjmijhbpw1zvt",
+      "name": "Phone 2",
+      "amount": 15,
+      "every": 1,
+      "unit": "month",
+      "category": "Utilities"
+    },
+    {
+      "id": "mxjmiv5yycrf5g",
+      "name": "Phone 3",
+      "amount": 5,
+      "every": 1,
+      "unit": "month",
+      "category": "Utilities"
     }
   ]
 }

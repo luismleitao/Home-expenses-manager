@@ -274,6 +274,12 @@ tr.editing { background: var(--accent-soft); }
   line-height: 1;
 }
 .chip-x:hover { color: var(--danger); filter: none; }
+.chip-x.ok:hover { color: var(--accent); }
+.chip-input {
+  width: 10rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
 
 .status {
   font-size: 0.85rem;
